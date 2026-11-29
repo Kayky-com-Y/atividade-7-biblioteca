@@ -4,6 +4,7 @@ from django.core.validators import (FileExtensionValidator, MaxValueValidator, M
 from django.contrib import admin
 from django.db import models
 from django.utils import timezone
+from django.contrib.auth.models import User
 
 from .validators import validar_tamanho_arquivo
 
@@ -17,6 +18,7 @@ def validar_ano_publicacao(ano):
 
 class Livro(models.Model):
     titulo = models.CharField(max_length=200, validators=[MinLengthValidator(3, message='O título deve ter pelo menos 3 caracteres.')])
+    registered_by = models.ForeignKey(User, on_delete=models.SET_NULL, null=True, blank=True, related_name='livros_cadastrados', verbose_name='Cadastrado por')
     autor = models.ForeignKey('Author', related_name='books', on_delete=models.SET_NULL, null=True, blank=True)
     category = models.ManyToManyField('Category', related_name='category', blank=True, null=True)
     ano_publicacao = models.IntegerField(validators=[MinValueValidator(1450, message='O ano de publicação deve ser 1450 ou posterior.'), validar_ano_publicacao])

@@ -1,12 +1,9 @@
 
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lista de Livros</title>
-</head>
-<body>
+{% extends "base.html" %}
+
+{% block title %}Lista de Livros{% endblock %}
+
+{% block content %}
     <h1>Lista de Livros</h1>
     <button><a href="{% url 'lista_autores' %}">Lista de Autores</a></button>
     <button><a href="{% url 'sobre' %}">Sobre</a></button>
@@ -20,13 +17,14 @@
                 <a href="{% url 'livro_detail' livro.id %}"><strong>Título:</strong> {{ livro.titulo }}</a><br>
                 <a href="{% url 'author_detail' livro.autor.id %}"><strong>Autor:</strong> {{ livro.autor }}</a><br>
                 <p><strong>Ano:</strong> {{ livro.ano_publicacao }}</p>
-                <button><a href="{% url 'livro_update' livro.id %}">Editar Livro</a></button>
-                <button><a href="{% url 'livro_delete' livro.id %}">Excluir Livro</a></button>
+                {% if livro.registered_by == user %}
+                    <button><a href="{% url 'livro_update' livro.id %}">Editar Livro</a></button>
+                    <button><a href="{% url 'livro_delete' livro.id %}">Excluir Livro</a></button>
+                {% endif %}
             </li>
             <hr>
         {% empty %}
             <li>Nenhum livro cadastrado.</li>
         {% endfor %}
     </ul>
-</body>
-</html>
+{% endblock %}

@@ -1,11 +1,8 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Livro</title>
-</head>
-<body>
+{% extends "base.html" %}
+
+{% block title %}Livro{% endblock %}
+
+{% block content %}
     <button><a href="{% url 'lista_livros' %}">Lista de Livros</a></button>
     <button><a href="{% url 'lista_autores' %}">Lista de Autores</a></button>
     <button><a href="{% url 'sobre' %}">Sobre</a></button>
@@ -19,7 +16,8 @@
     <p><strong>Páginas:</strong> {{ livro.paginas|default:"Não informado" }}</p>
     <p><strong>ISBN:</strong> {{ livro.isbn|default:"Não informado" }}</p>
     <p><strong>Disponível:</strong> {{ livro.disponivel }}</p>
-    <button><a href="{% url 'livro_update' livro.id %}">Editar Livro</a></button>
-    <button><a href="{% url 'livro_delete' livro.id %}">Excluir Livro</a></button>
-</body>
-</html>
+    {% if livro.registered_by == user %}
+        <button><a href="{% url 'livro_update' livro.id %}">Editar Livro</a></button>
+        <button><a href="{% url 'livro_delete' livro.id %}">Excluir Livro</a></button>
+    {% endif %}
+{% endblock %}
