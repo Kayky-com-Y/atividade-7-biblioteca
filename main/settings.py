@@ -112,3 +112,10 @@ MAILERS = {
     },
 }
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+LOGIN_URL = 'login'
+LOGIN_REDIRECT_URL = 'lista_livros'
+LOGOUT_REDIRECT_URL = 'login'
+
+# Modelo de usuário personalizado (DESAFIO)
+AUTH_USER_MODEL = 'users.CustomUser'
