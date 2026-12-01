@@ -1,11 +1,9 @@
 
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lista de Livros</title>
-</head>
+{% extends 'base.html' %}
+
+{% block title %}Lista de Livros{% endblock %}
+
+{% block content %}
 <body>
     <h1>Lista de Livros</h1>
 
@@ -42,4 +40,4 @@
     <div><a href="{% url 'lista_authors' %}">Ir para lista de autores</a></div>
     <div><a href="{% url 'livro_form' %}">Cadastrar novo livro</a></div>
 </body>
-</html>
+{% endblock %}

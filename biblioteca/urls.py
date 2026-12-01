@@ -1,7 +1,7 @@
 from django.urls import path
 from .views import (
     LivroListView, LivroDetailView, LivroCreateView, LivroUpdateView, LivroDeleteView,
-    SobreView, author_detail, view_author_form, lista_authors
+    SobreView, AuthorDetailView, AuthorCreateView, AuthorListView
 )
 
 urlpatterns = [
@@ -12,7 +12,7 @@ urlpatterns = [
     path('livro/<int:pk>/excluir/', LivroDeleteView.as_view(), name='delete_livro'),
     path('sobre/', SobreView.as_view(), name='sobre'),
     
-    path('author/<int:author_id>/', author_detail, name='author_detail'),
-    path('author/form/', view_author_form, name='author_form'),
-    path('authors/', lista_authors, name='lista_authors'),
+    path('author/<int:pk>/', AuthorDetailView.as_view(), name='author_detail'),
+    path('author/novo/', AuthorCreateView.as_view(), name='author_form'),
+    path('authors/', AuthorListView.as_view(), name='lista_authors'),
 ]

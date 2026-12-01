@@ -1,6 +1,8 @@
 from django.db import models
 from django.contrib import admin
 from django.core.validators import MinLengthValidator, MinValueValidator, MaxValueValidator, RegexValidator, FileExtensionValidator
+
+from main import settings
 from .validators import validar_ano_publicacao, validar_tamanho_arquivo
 
 class Livro(models.Model):
@@ -15,6 +17,13 @@ class Livro(models.Model):
     disponivel = models.BooleanField(default=True)
 
     capa = models.ImageField(upload_to='capas/', blank=True, null=True, verbose_name='Capa do Livro', validators=[validar_tamanho_arquivo, FileExtensionValidator(allowed_extensions=['jpg', 'jpeg', 'png'])])
+
+    registered_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, 
+        on_delete=models.CASCADE, 
+        related_name='books_created',
+        verbose_name='Cadastrado por'
+    )
 
     def __str__(self):
         return self.titulo

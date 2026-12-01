@@ -1,9 +1,8 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <title>{{ livro.titulo }}</title>
-</head>
+{% extends 'base.html' %}
+ 
+ {% block title %}Detalhes do Livro{% endblock %}
+ 
+ {% block content %}
 <body>
     <h1>{{ livro.titulo }}</h1>
     
@@ -28,4 +27,4 @@
     <a href="{% url 'delete_livro' livro.pk %}">Excluir</a> |
     <a href="{% url 'lista_livros' %}">Voltar</a>
 </body>
-</html>
+{% endblock %}

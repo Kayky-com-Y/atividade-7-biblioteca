@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+
+{% block title %}Acesso Negado{% endblock %}
+
+{% block content %}
+    <div style="text-align: center; padding: 50px;">
+        <h1 style="color: #c00;">Acesso Negado</h1>
+        <p>Você não tem permissão para editar ou excluir este livro.</p>
+        <p>Apenas o usuário que cadastrou o item pode realizar essas ações.</p>
+        <br>
+        <a href="{% url 'lista_livros' %}" style="padding: 10px 20px; background: #333; color: white; text-decoration: none; border-radius: 5px;">Voltar para a lista de livros</a>
+    </div>
+{% endblock %}

@@ -1,10 +1,8 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Author detail</title>
-</head>
+{% extends 'base.html' %}
+
+{% block title %}Detalhes do Autor{% endblock %}
+
+{% block content %}
 <body>
     <li>
         <h1>Author: {{ author.name }}</h1>
@@ -21,4 +19,4 @@
         <a href="{% url 'lista_livros' %}">Ir para a lista de livros</a>
     </div>
 </body>
-</html>
+{% endblock %}
